@@ -1,36 +1,52 @@
-# Glide Lab 1.1 · thử cảm giác kéo thả
+# Slide Block
 
-Project Unity 3D Built-in dùng camera trực giao, raycast 3D và mặt phẳng XZ. Bàn chơi hiển thị bằng IMGUI. Đây là sân thử độc lập cho các khối ghép trên lưới 9 × 8. Không có mục tiêu thắng thua, cửa thoát hay solver. Dùng bản chạy Windows hoặc mở thư mục chứa Assets, Packages và ProjectSettings bằng Unity 6000.0.85f2, vào Assets/GlideLab.unity rồi bấm Play. Dùng cửa sổ ngang. Chọn Glide Lab → Build Windows trong Editor để tạo lại bản standalone.
+**Chơi thử** · Mở `Assets/SlideBlock.unity` trong Unity 6000.0.85f2, bấm Play trong Editor. Từ menu, chọn **Play → Chọn màn** rồi bấm một thẻ. Chạm rồi thả khối sát đúng cửa để tạo khoảng trống đầu tiên. Kéo các khối còn lại đến cửa cùng màu. Cửa chỉ đóng sau khi khối cuối cùng cùng màu đã thoát. Cửa hút khối thẳng hàng trong ô cuối, có thể kéo ngược ra. Đồng hồ bắt đầu khi cầm hoặc phá khối đầu tiên. Dọn hết khối trước khi hết giờ để thắng. Đưa khối ra cửa không cộng thời gian.
 
-## Bài thử trong hai phút
+**Điều khiển** · Bánh răng hoặc Esc tạm dừng để chỉnh âm thanh, nền hoặc chọn màn. Nút **Tiếp tục** trong bảng tạm dừng giữ nguyên ván. Thoát về **Menu** hoặc **Chọn màn** sẽ bỏ ván đang dở. Chọn lại màn sẽ xếp bàn từ đầu, đặt lại đồng hồ, lượt kéo và cả ba booster. Mũi tên hồng hoặc R chơi lại. Mỗi booster dùng một lần trong một ván và được cấp lại khi chơi lại.
 
-1. **Phím 1, trượt qua góc.** Giữ thân khối L màu bạc hà, kéo sang phải tới trụ xám. Tiếp tục đưa chuột qua trụ rồi kéo chéo lên sát mép trên. Khối trượt dọc cạnh, sau đó đuổi theo con trỏ. Thử kéo chân chữ L xuống dưới trụ. Nếu chân đã móc vào trụ, cần lùi ra để nhả móc.
-2. **Phím 2, khe một ô.** Dùng khối vàng một ô. Thử đi qua khe bên trái rồi kéo xuống tới khe dưới của cột phải. So sánh khi bật và tắt hỗ trợ căn khe. Khối cao hai ô không đi ngang qua khe cao một ô.
-3. **Phím 3, khối lồng nhau.** Thử kéo ngang khối U khi bên trong có khối vàng. Nhấc khối vàng ra theo miệng chữ U rồi thử lại. Phần rỗng của khối U không bắt nhầm thao tác chọn.
-4. **Thử hủy và thả.** Nhấn Esc trong khi kéo để trả về vị trí đầu. Thả chuột để khớp ô. Khi hỗ trợ bật, nếu đã lọt vào khe, khối có thể đi nốt đến ô ra đã thông. Bấm R để đặt lại bàn và G để bật lớp kiểm tra. Chấm sáng cho biết các vị trí neo đặt vừa khối, kể cả vị trí không có đường đi tới. Ô trắng mờ là vị trí dự kiến sau khi thả.
+- **Bông tuyết** đóng băng đồng hồ trong 10 giây. Vẫn kéo được khối. Nếu dùng trước nước đầu tiên, hiệu ứng bắt đầu cùng đồng hồ.
+- **Búa** phá một khối được chọn, bất kể kích thước.
+- **Ngôi sao** phá tất cả khối có cùng màu với khối được chọn.
 
-Khối màu kéo được, khối xám có vân chéo đứng yên. Mỗi lúc giữ một khối. Các khối còn lại chặn chuyển động, không bị đẩy. Hệ thống không tự tìm đường quanh vật cản.
+Chọn búa hoặc ngôi sao rồi bấm một khối. Rê chuột để xem viền trắng trên các khối sẽ bị phá. Bấm lại nút đang chọn hoặc Esc để hủy mà vẫn giữ lượt dùng. Khối bị phá tính vào số khối đã dọn. Chỉ thao tác kéo hoặc đưa khối ra cửa mới được tính vào số lượt kéo.
 
-## Chỉnh thông số
+## 1. Lựa chọn thiết kế
 
-| Thông số | Mặc định | Cách thử |
-|---|---:|---|
-| Độ trễ bám | 54 ms | Thử 32 ms nếu muốn bám tay hơn hoặc 80 ms nếu muốn cảm giác nặng. Đây là hằng số thời gian của bộ lọc mũ. |
-| Tốc độ tối đa | 29 ô/s | Tăng nếu khối mất quá lâu để bắt kịp sau khi vượt góc. |
-| Thời gian snap | 85 ms | Thử 0 để xem điểm đích tức thì. |
-| Hỗ trợ căn khe | Bật | Khi khối chạm vách, cho phép đích lệch tâm khe tối đa 0,4 ô hoặc bắt điểm cắt qua tâm lúc trượt chéo. Tắt để so sánh. |
+Tham khảo cơ chế trượt khối theo màu của Block Out! vì một thao tác kéo cho phép thử cả phản hồi khi va tường lẫn bài toán mở đường. Slide Block có bố cục và hình ảnh tự tạo, mũi tên trên cửa và ba booster.
 
-Thông số giữ nguyên khi đổi bàn trong cùng phiên. Nút Mặc định khôi phục thiết lập ban đầu. Không lưu qua lần mở tiếp theo.
+## 2. Phạm vi
 
-## Kiến trúc và giới hạn
+Mỗi màn là một file JSON trong [Assets/Resources/Levels](Assets/Resources/Levels). Unity, bản web và solver dùng chung dữ liệu. Vào **Slide Block → Level Editor** để vẽ khối, đặt cửa, kiểm tra lời giải và [xuất màn mới](LEVELS.md). Build lại để cập nhật bản phát hành.
 
-- **SlideMotor.cs** dùng C# thuần, tọa độ theo ô. Tại thời điểm chọn, những khối khác đã khớp lưới nên có thể tính trước 72 vị trí neo. Một hình dịch phân số theo cả hai trục sẽ che các ô thuộc hợp của bốn vị trí nguyên lân cận. Quét trục qua từng biên, giữ phần chuyển động tiếp tuyến rồi thử lại sau khi qua góc. Mỗi bước con giới hạn xấp xỉ 1/8 ô. Khi nhả, dùng cùng vị trí dự kiến với ô trắng trên bàn.
-- **GlidePlayground.cs** chiếu ray từ camera xuống mặt XZ. BoxCollider theo từng ô được gắn với Rigidbody kinematic để chọn. Trong lúc giữ, chỉ có một khối di chuyển nên collider chỉ cần đồng bộ lại sau khi thả, hủy hoặc hoàn tất snap. Hình ảnh hiển thị bằng IMGUI ở góc nhìn từ trên xuống. Khi chuyển sang mesh 3D, đọc tọa độ từ motor và thay lớp hiển thị.
-- **Decks.cs** chứa ba bố cục thử độc lập bằng mặt nạ ô. **LabSkin.cs** tạo hình và viền từ chính mặt nạ đó. Không cần tải asset ngoài.
-- Chưa hỗ trợ xoay khối, nhiều khối chuyển động đồng thời, vật cản động hoặc lực đẩy. Hỗ trợ căn khe chỉ điều chỉnh gần tâm ô. Cảm giác kéo cần được đánh giá bằng tay.
+Có 6 màn, kéo tự do, căn khe, khớp lưới, thoát ở cạnh, đếm giờ và lượt, chơi lại, chọn màn, tạm dừng, âm thanh và solver. Mở `Assets/MovementTest.unity` để [thử chuyển động](MovementTest.md). Bản phát hành chỉ gồm scene SlideBlock. Dấu đã qua màn chỉ được giữ trong phiên chơi. Chưa có lưu tiến độ qua lần mở sau hay khảo sát người chơi để cân thời gian.
 
-## Kiểm tra
+### Giao diện trong Unity
 
-Chạy `dotnet run -c Release --project Checks` từ thư mục gốc với .NET 8 để kiểm tra va chạm, snap, góc lõm, khe hẹp và đo riêng SlideMotor. Chạy `GlideLab.exe -glideCheck` để chạy kiểm tra ngắn trong bản Windows, dùng sự kiện con trỏ mô phỏng. Các phép đo C# thuần không tính chi phí đồ họa hay toàn bộ Unity.
+Mở `Assets/SlideBlock.unity` và mở rộng `Canvas` trong Hierarchy. Chỉnh các nút, hình và chữ bằng RectTransform, Button, Image, RawImage và Text. Hai nhóm `Level Selection` và `Gameplay` có bố cục Landscape và Portrait riêng. Để xem một panel khi ở chế độ chỉnh sửa, tắt Main Menu rồi bật panel đó. Thẻ chọn màn được nhân từ Level Card Template. Khi Play, SlideGame chọn panel theo trạng thái ván và tỉ lệ màn hình.
 
+`Video Background` có Canvas riêng phía sau bàn. `Board` chứa Grid, Gates, Blocks và Effects. `SpriteBoard.cs` tạo SpriteRenderer từ dữ liệu màn và texture của LabSkin. SlideMotor xử lý chuyển động theo ô, còn Round quản lý luật và thời gian. Level Editor và MovementTest vẫn dùng IMGUI.
 
+## 3. Độ khó
+
+Năm màn đầu đều kín sân và có đúng một khối thoát được ngay. Màn 6 có 25 khối 1×1 và 5 lựa chọn mở màn. Số lượt tối thiểu tính khi không dùng booster và bao gồm lần chạm mở màn.
+
+| Màn | Lưới | Số khối | Thời gian | Ít lượt nhất |
+|---|---|---:|---:|---:|
+| 01 Khởi động | 5×5 | 7 | 90 s | 7 |
+| 02 Đổi chỗ | 5×5 | 9 | 90 s | 10 |
+| 03 Qua khe | 6×6 | 11 | 100 s | 15 |
+| 04 Góc khuất | 7×7 | 13 | 120 s | 16 |
+| 05 Nút thắt | 8×8 | 15 | 150 s | 21 |
+| 06 Màn mới | 5×5 | 25 | 90 s | 25 |
+
+Màn 1 có thể giải bằng cách đưa từng khối ra cửa. Màn 5 cần thêm ít nhất sáu lượt dời khối để mở đường cho các khối lớn dùng chung cửa.
+
+**Slide Block → Check levels** in lời giải ở Console. BFS xét mọi vị trí thả có thể tới trong một lần giữ. Đổi hướng khi giữ vẫn tính một lượt. Giới hạn 200.000 trạng thái mỗi màn, vượt giới hạn thì kết quả chưa xác định. [Thêm màn và kiểm thử](LEVELS.md).
+
+## 4. Nếu có thêm một tuần
+
+Ưu tiên quan sát người chơi ở màn 3 và 5, đo số lần kéo hụt khe, thời gian đứng yên và tỉ lệ hết giờ. Sau đó chỉnh ngưỡng hỗ trợ và thời gian theo dữ liệu.
+
+**Build** · Menu **Slide Block → Build Windows** xuất `Build/Windows/Slide Block.exe`. Chạy `node Web/build.cjs` để tạo `Build/HTML/index.html`. Bản Canvas chạy độc lập, dùng chung file màn với Unity và có bộ xử lý kéo riêng trong `Web/play.js`. Có thể nén index.html ở thư mục gốc để đưa lên itch.io. Menu Build WebGL dành cho máy đã cài module tương ứng.
+
+Video nền `bg-loop-video.mp4` và logo `game-name.png` do người làm bài cung cấp. Các nút được vẽ bằng `Tools/menu-art.cjs` và `Tools/board-art.cjs`. Hai bản dùng chung ảnh nút, logo, video và 8 hiệu ứng WAV từ ElevenLabs do người làm bài cung cấp trong `Assets/Resources/SFX`. Các hiệu ứng gồm tiếng bấm nút, nhấc khối, thả khối, thoát qua cửa, đóng băng, phá một khối, phá cả màu và thắng màn. Tiếng hết giờ và hình khối được tạo bằng code. Unity dùng [Inter](https://github.com/rsms/inter) theo [SIL OFL](Assets/Inter-LICENSE.txt). [Nhật ký AI](AI_LOG.md).

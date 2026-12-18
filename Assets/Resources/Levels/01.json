@@ -1,0 +1,20 @@
+{
+  "title": "Khởi động",
+  "seconds": 90,
+  "tip": "Chạm khối A sát cửa bên trái để mở lối.",
+  "gates": [
+    { "color": "A", "side": "L", "start": 0 },
+    { "color": "B", "side": "D", "start": 1 },
+    { "color": "C", "side": "U", "start": 2 },
+    { "color": "D", "side": "U", "start": 0 },
+    { "color": "E", "side": "R", "start": 1 },
+    { "color": "F", "side": "U", "start": 3 }
+  ],
+  "grid": [
+    "AAAJJ",
+    "AAAJJ",
+    "EEFBB",
+    "CDDBB",
+    "CDDBB"
+  ]
+}

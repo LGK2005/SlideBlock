@@ -1,0 +1,22 @@
+{
+  "title": "Góc khuất",
+  "seconds": 120,
+  "tip": "Tìm khối sát cửa rồi dọn đường cho các khối chữ L.",
+  "gates": [
+    { "color": "A", "side": "D", "start": 1 },
+    { "color": "B", "side": "R", "start": 3 },
+    { "color": "C", "side": "U", "start": 0 },
+    { "color": "D", "side": "L", "start": 1 },
+    { "color": "E", "side": "D", "start": 0 },
+    { "color": "F", "side": "L", "start": 3 }
+  ],
+  "grid": [
+    "AAIIPPP",
+    "DDIIPHH",
+    "DDIIHHH",
+    "CCFLEGG",
+    "CCMMEGG",
+    "JJMMBBB",
+    "JJMMBBB"
+  ]
+}

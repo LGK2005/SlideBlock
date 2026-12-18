@@ -1,0 +1,21 @@
+{
+  "title": "Qua khe",
+  "seconds": 100,
+  "tip": "Các khối cùng màu dùng chung một cửa.",
+  "gates": [
+    { "color": "A", "side": "D", "start": 2 },
+    { "color": "B", "side": "D", "start": 3 },
+    { "color": "C", "side": "L", "start": 1 },
+    { "color": "D", "side": "R", "start": 2 },
+    { "color": "E", "side": "U", "start": 4 },
+    { "color": "F", "side": "D", "start": 0 }
+  ],
+  "grid": [
+    "DDDFEE",
+    "GKKFEE",
+    "JKKFFE",
+    "CLLBBB",
+    "CLLARR",
+    "CLLARR"
+  ]
+}

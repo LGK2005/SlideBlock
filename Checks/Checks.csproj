@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Assets/Glide/SlideMotor.cs"/>
+    <Compile Include="../Assets/Glide/Decks.cs"/>
+    <Compile Include="../Assets/Glide/LevelData.cs"/>
+    <Compile Include="../Assets/Glide/Puzzle.cs"/>
+    <Compile Include="../Assets/Glide/PuzzleSolver.cs"/>
+  </ItemGroup>
+</Project>

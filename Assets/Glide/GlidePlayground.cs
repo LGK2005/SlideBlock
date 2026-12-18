@@ -231,8 +231,8 @@ namespace GlideLab
             int id=motor.Selected;
             Box(29,23,46,46,Mint,13);
             Box(39,33,11,26,Background,3);Box(48,48,17,11,Background,3);Box(54,33,11,11,Background,3);
-            Text(89,16,270,54,"Glide Lab",32,White,true);
-            Text(253,22,426,48,"/    Thử chuyển động khối     v1.1",18,Muted);
+            Text(89,16,270,54,"Slide Block",32,White,true);
+            Text(285,22,426,48,"/    Thử chuyển động khối     v1.1",18,Muted);
             Dot(956,45,4,Mint);Text(971,27,83,36,fps,15,White,true);
             Box(26,99,648,584,Card,21);
             Box(38,113,624,556,Background,14);

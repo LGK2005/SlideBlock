@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 566073971}
   - component: {fileID: 566073970}
   m_Layer: 0
-  m_Name: Glide Lab
+  m_Name: Slide Block - Movement Test
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

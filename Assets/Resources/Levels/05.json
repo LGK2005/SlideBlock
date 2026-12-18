@@ -1,0 +1,23 @@
+{
+  "title": "Nút thắt",
+  "seconds": 150,
+  "tip": "Mở khoảng trống rồi tận dụng lối đi giữa các khối.",
+  "gates": [
+    { "color": "A", "side": "L", "start": 3 },
+    { "color": "B", "side": "U", "start": 4 },
+    { "color": "C", "side": "U", "start": 2 },
+    { "color": "D", "side": "L", "start": 1 },
+    { "color": "E", "side": "D", "start": 1 },
+    { "color": "F", "side": "R", "start": 5 }
+  ],
+  "grid": [
+    "PPCCJJWW",
+    "PPCCJJWW",
+    "GGFFEEVV",
+    "GGFFEEVV",
+    "GGFFBHKK",
+    "QQAALLKK",
+    "QQAALLDD",
+    "QQAAALDD"
+  ]
+}

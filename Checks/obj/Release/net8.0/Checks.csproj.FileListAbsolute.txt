@@ -12,3 +12,18 @@ D:\Unity_Projects\GlideLab\Checks\obj\Release\net8.0\refint\Checks.dll
 D:\Unity_Projects\GlideLab\Checks\obj\Release\net8.0\Checks.pdb
 D:\Unity_Projects\GlideLab\Checks\obj\Release\net8.0\Checks.genruntimeconfig.cache
 D:\Unity_Projects\GlideLab\Checks\obj\Release\net8.0\ref\Checks.dll
+D:\Unity_Projects\Slide Block\Checks\bin\Release\net8.0\Checks.exe
+D:\Unity_Projects\Slide Block\Checks\bin\Release\net8.0\Checks.deps.json
+D:\Unity_Projects\Slide Block\Checks\bin\Release\net8.0\Checks.runtimeconfig.json
+D:\Unity_Projects\Slide Block\Checks\bin\Release\net8.0\Checks.dll
+D:\Unity_Projects\Slide Block\Checks\bin\Release\net8.0\Checks.pdb
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\Checks.GeneratedMSBuildEditorConfig.editorconfig
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\Checks.AssemblyInfoInputs.cache
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\Checks.AssemblyInfo.cs
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\Checks.csproj.CoreCompileInputs.cache
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\Checks.sourcelink.json
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\Checks.dll
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\refint\Checks.dll
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\Checks.pdb
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\Checks.genruntimeconfig.cache
+D:\Unity_Projects\Slide Block\Checks\obj\Release\net8.0\ref\Checks.dll

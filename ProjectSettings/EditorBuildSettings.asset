@@ -6,7 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/GlideLab.unity
+    path: Assets/SlideBlock.unity
+    guid: 09b22151a6af4fd0ac1d463fab385807
+  - enabled: 0
+    path: Assets/MovementTest.unity
     guid: 005fb41d949d242488444ddaf1516910
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

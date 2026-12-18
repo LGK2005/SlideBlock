@@ -1,0 +1,50 @@
+{
+    "title": "Màn mới",
+    "seconds": 90,
+    "tip": "Kéo khối đến cửa cùng màu.",
+    "grid": [
+        "ABDCE",
+        "BACDF",
+        "ABDCE",
+        "BACDF",
+        "ABDCE"
+    ],
+    "gates": [
+        {
+            "color": "A",
+            "side": "U",
+            "start": 0,
+            "span": 0
+        },
+        {
+            "color": "B",
+            "side": "U",
+            "start": 1,
+            "span": 0
+        },
+        {
+            "color": "C",
+            "side": "U",
+            "start": 3,
+            "span": 0
+        },
+        {
+            "color": "D",
+            "side": "U",
+            "start": 2,
+            "span": 0
+        },
+        {
+            "color": "E",
+            "side": "U",
+            "start": 4,
+            "span": 0
+        },
+        {
+            "color": "F",
+            "side": "R",
+            "start": 0,
+            "span": 0
+        }
+    ]
+}

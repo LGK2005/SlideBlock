@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Unity_Projects\\GlideLab\\Checks\\Checks.csproj",
+      "projectUniqueName": "D:\\Unity_Projects\\Slide Block\\Checks\\Checks.csproj",
       "projectName": "Checks",
-      "projectPath": "D:\\Unity_Projects\\GlideLab\\Checks\\Checks.csproj",
+      "projectPath": "D:\\Unity_Projects\\Slide Block\\Checks\\Checks.csproj",
       "packagesPath": "C:\\Users\\dell\\.nuget\\packages\\",
-      "outputPath": "D:\\Unity_Projects\\GlideLab\\Checks\\obj\\",
+      "outputPath": "D:\\Unity_Projects\\Slide Block\\Checks\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\dell\\AppData\\Roaming\\NuGet\\NuGet.Config"

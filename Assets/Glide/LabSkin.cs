@@ -15,6 +15,8 @@ namespace GlideLab
         readonly List<Texture2D> all=new List<Texture2D>();
         public class Tile { public Texture2D Face,Highlight,Shade; }
         readonly Dictionary<string,Tile> cache=new Dictionary<string,Tile>();
+        readonly Dictionary<char,Texture2D> exitIcons=new Dictionary<char,Texture2D>();
+        readonly Dictionary<char,Texture2D> exitGlows=new Dictionary<char,Texture2D>();
         public LabSkin()
         {
             Circle=Round(40,20); Panel=Round(48,17); Small=Round(28,9);
@@ -34,6 +36,45 @@ namespace GlideLab
                 c[i]=Alpha(Color.white,Mathf.Clamp01(r+.5f-Mathf.Sqrt(x*x+y*y)));
             }
             return Image(n,n,c);
+        }
+        // Bake the ring and outlined triangle as one mask per direction, independent of fonts.
+        public Texture2D ExitIcon(char side)
+        {
+            if(exitIcons.TryGetValue(side,out var icon))return icon;
+            const int n=108;
+            var pixels=new Color32[n*n];
+            Vector2 axis=side=='L'?Vector2.left:side=='R'?Vector2.right:side=='U'?Vector2.up:Vector2.down;
+            var edge=new Vector2(13,-7);
+            for(int i=0;i<pixels.Length;i++){
+                // Texture coordinates have their origin at the bottom left.
+                var pos=new Vector2((i%n+.5f)/3-18,(i/n+.5f)/3-18);
+                float along=Vector2.Dot(pos,axis);
+                float across=Mathf.Abs(pos.x*axis.y-pos.y*axis.x);
+                var v=new Vector2(along+5,across-7);
+                float t=Mathf.Clamp01(Vector2.Dot(v,edge)/edge.sqrMagnitude);
+                float diagonal=(v-t*edge).magnitude;
+                float back=new Vector2(along+5,Mathf.Max(0,across-7)).magnitude;
+                float ring=Mathf.Abs(pos.magnitude-15.5f);
+                float distance=Mathf.Min(ring,Mathf.Min(back,diagonal));
+                pixels[i]=Alpha(Color.white,Mathf.Clamp01(.5f+(1.5f-distance)*3));
+            }
+            icon=Image(n,n,pixels);
+            exitIcons.Add(side,icon);
+            return icon;
+        }
+        public Texture2D ExitGlow(char side)
+        {
+            if(exitGlows.TryGetValue(side,out var tex))return tex;
+            const int n=64;
+            var pixels=new Color32[n*n];
+            for(int i=0;i<pixels.Length;i++){
+                float x=(i%n+.5f)/n,y=(i/n+.5f)/n;
+                float t=side=='L'?1-x:side=='R'?x:side=='D'?1-y:y;
+                pixels[i]=Alpha(Color.white,t*t);
+            }
+            tex=Image(n,n,pixels);
+            exitGlows.Add(side,tex);
+            return tex;
         }
         static float Box(float x,float y,float w,float h,float radius)
         {
@@ -66,7 +107,7 @@ namespace GlideLab
                     if(down)rects.Add(new ShapeRect(x,y,1,2));
                 }
             }
-            Color baseColor=p.Fixed?Hex(0x3F4C68):Ink[p.Style];
+            Color baseColor=p.Fixed?Hex(0x675795):Ink[p.ColorId];
             float[] d=new float[w*h];
             for(int y=0;y<h;y++)for(int x=0;x<w;x++){
                 float min=9;

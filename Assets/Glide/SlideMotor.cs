@@ -7,6 +7,9 @@ namespace GlideLab
     {
         public readonly int[] DX, DY;
         public readonly int Width, Height, Style;
+        // Style corresponds to the grid letter. Disconnected pieces may share it.
+        public const int PaletteSize=6;
+        public int ColorId=>Style%PaletteSize;
         public readonly bool Fixed;
         public double X { get; internal set; }
         public double Y { get; internal set; }
@@ -42,15 +45,42 @@ namespace GlideLab
         public bool Assist=true;
         public int Drops { get; private set; }
         public Piece Active => Selected<0 ? null : Pieces[Selected];
-        public int SnapX => Active==null ? 0 : Settling ? endX : Predict(Active.X,Active.Y,TargetX,TargetY,true);
-        public int SnapY => Active==null ? 0 : Settling ? endY : Predict(Active.Y,Active.X,TargetY,TargetX,false);
-        readonly bool[] free=new bool[Columns*Rows];
-        readonly bool[] occupied=new bool[Columns*Rows];
+        public int SnapX => Active==null ? 0 : Settling ? endX : Pulling ? gateX : Predict(Active.X,Active.Y,TargetX,TargetY,true);
+        public int SnapY => Active==null ? 0 : Settling ? endY : Pulling ? gateY : Predict(Active.Y,Active.X,TargetY,TargetX,false);
+        int exitX,exitY,slack;
+        int Offset(double target,int start)=>Math.Max(0,Math.Min(slack,(int)Math.Floor(target+.5)-start));
+        int gateX=>exitX+(alongX?0:Offset(TargetX,exitX));
+        int gateY=>exitY+(alongX?Offset(TargetY,exitY):0);
+        bool hasExit,alongX,positive;
+        public void SetExit(int x,int y,char side,int extra=0){
+            exitX=x;exitY=y;slack=extra;alongX=side=='R'||side=='L';
+            positive=side=='R'||side=='D';
+            hasExit=Held;
+        }
+        // Only pull through the final clear cell. Keep the raw target so the
+        // player can drag back out. At exactly one cell a stationary grab is safe.
+        public bool Pulling {
+            get {
+                if(!Held||!hasExit||!Can(gateX,gateY))return false;
+                double dx=Math.Abs(Active.X-gateX),dy=Math.Abs(Active.Y-gateY);
+                double depth=alongX?dx:dy, lateral=alongX?dy:dx;
+                if(depth>1 || lateral>.35 || (depth==1 && lateral>0))return false;
+                double aimDepth=alongX?TargetX-gateX:TargetY-gateY;
+                if(positive)aimDepth=-aimDepth;
+                return aimDepth<.9999 && Math.Abs(alongX?TargetY-gateY:TargetX-gateX)<=.35;
+            }
+        }
+        readonly bool[] free,occupied;
+        readonly int cols,rows;
         double offsetX,offsetY,originX,originY,fromX,fromY,elapsed,snapSeconds;
         bool finishingGap;
         int endX,endY;
-        public SlideMotor(Piece[] pieces) { Pieces=pieces; Build(-1); }
-
+        public SlideMotor(Piece[] pieces,int width=Columns,int height=Rows)
+        {
+            cols=width; rows=height;
+            free=new bool[width*height]; occupied=new bool[width*height];
+            Pieces=pieces; Build(-1);
+        }
         // Only one piece may move. Cache all possible integer anchors once per grab.
         void Build(int selected)
         {
@@ -61,28 +91,28 @@ namespace GlideLab
                 for(int i=0;i<p.DX.Length;i++)
                 {
                     int x=(int)p.X+p.DX[i], y=(int)p.Y+p.DY[i];
-                    if(x<0||x>=Columns||y<0||y>=Rows||occupied[x+y*Columns])
+                    if(x<0||x>=cols||y<0||y>=rows||occupied[x+y*cols])
                         throw new ArgumentException("Invalid board at "+x+","+y);
-                    occupied[x+y*Columns]=true;
+                    occupied[x+y*cols]=true;
                 }
             }
             if(selected<0) return;
             Piece a=Pieces[selected];
-            for(int y=0;y<Rows;y++) for(int x=0;x<Columns;x++)
+            for(int y=0;y<rows;y++) for(int x=0;x<cols;x++)
             {
-                bool ok=x+a.Width<=Columns && y+a.Height<=Rows;
+                bool ok=x+a.Width<=cols && y+a.Height<=rows;
                 for(int i=0;ok && i<a.DX.Length;i++)
-                    ok=!occupied[x+a.DX[i]+Columns*(y+a.DY[i])];
-                free[y*Columns+x]=ok;
+                    ok=!occupied[x+a.DX[i]+cols*(y+a.DY[i])];
+                free[y*cols+x]=ok;
             }
         }
-        bool Can(int x,int y) => x>=0 && y>=0 && x<Columns && y<Rows && free[y*Columns+x];
+        bool Can(int x,int y) => x>=0 && y>=0 && x<cols && y<rows && free[y*cols+x];
         public bool CanAnchor(int x,int y) => Active!=null && Can(x,y);
         public bool Grab(int index,double x,double y)
         {
             if(index<0 || index>=Pieces.Length || Pieces[index].Fixed || Held) return false;
             if(Settling) Finish();
-            Selected=index; Build(index);
+            Selected=index;hasExit=false; Build(index);
             TargetX=originX=Active.X; TargetY=originY=Active.Y;
             offsetX=x-originX; offsetY=y-originY;
             HitX=HitY=false;
@@ -139,12 +169,14 @@ namespace GlideLab
         void Step(double dt)
         {
             Piece p=Active;
-            double x=p.X,y=p.Y,dx=TargetX-x,dy=TargetY-y;
+            bool pull=Pulling;
+            double goalX=pull?gateX:TargetX,goalY=pull?gateY:TargetY;
+            double x=p.X,y=p.Y,dx=goalX-x,dy=goalY-y;
             double length=Math.Sqrt(dx*dx+dy*dy);
             if(length<1e-7) return;
             double factor=Math.Min(1-Math.Exp(-dt*1000/Math.Max(1,ResponseMs)),Speed*dt/length);
-            double tx=Math.Abs(dx)<.0001 ? TargetX : x+factor*dx;
-            double ty=Math.Abs(dy)<.0001 ? TargetY : y+factor*dy;
+            double tx=Math.Abs(dx)<.0001 ? goalX : x+factor*dx;
+            double ty=Math.Abs(dy)<.0001 ? goalY : y+factor*dy;
             // Lead with the larger component, then immediately retry after clearing a corner.
             bool firstX=Math.Abs(dx)>=Math.Abs(dy);
             if(firstX)x=Sweep(x,tx,y,true);
@@ -218,4 +250,3 @@ namespace GlideLab
         }
     }
 }
-

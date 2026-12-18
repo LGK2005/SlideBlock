@@ -74,6 +74,7 @@ class Program
   }
  }
  static void Main(){
+  Campaign.CheckAll();
   BoardTwo();
   FastGaps();
   foreach(int fps in new[]{24,30,60,90,120,144}){

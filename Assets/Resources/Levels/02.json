@@ -1,0 +1,20 @@
+{
+  "title": "Đổi chỗ",
+  "seconds": 90,
+  "tip": "Chạm khối sát cửa cùng màu, rồi kéo các khối còn lại.",
+  "gates": [
+    { "color": "A", "side": "L", "start": 1 },
+    { "color": "B", "side": "L", "start": 3 },
+    { "color": "C", "side": "D", "start": 0 },
+    { "color": "D", "side": "D", "start": 3 },
+    { "color": "E", "side": "U", "start": 2 },
+    { "color": "F", "side": "D", "start": 1 }
+  ],
+  "grid": [
+    "AACDD",
+    "FFMDD",
+    "FFGGG",
+    "BBIEE",
+    "BBIEE"
+  ]
+}
